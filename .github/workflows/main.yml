@@ -9,7 +9,7 @@ jobs:
     steps:
       - name: Download file from Hugging Face
         run: |
-          curl -L -o model.bin "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/main/model.safetensors"
+          curl -L -o model.bin "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B-GGUF/resolve/main/Qwen3-Embedding-0.6B-Q8_0.gguf?download=true"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
