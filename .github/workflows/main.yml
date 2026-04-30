@@ -1,0 +1,18 @@
+name: Download from Hugging Face
+
+on:
+  workflow_dispatch:
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download file from Hugging Face
+        run: |
+          curl -L -o model.bin "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/main/model.safetensors"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hf-file
+          path: model.bin
